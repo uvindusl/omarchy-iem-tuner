@@ -10,7 +10,7 @@ BarWidget {
   id: root
   moduleName: "uvindu.iem-tuner"
 
-  implicitWidth: button.implicitWidth
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
   implicitHeight: button.implicitHeight
 
   property bool popupOpen: false
@@ -122,10 +122,18 @@ BarWidget {
 
   WidgetButton {
     id: button
-    anchors.fill: parent
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.left: !root.vertical && root.fixedEdge === "start" ? parent.left : undefined
+    anchors.right: !root.vertical && root.fixedEdge === "end" ? parent.right : undefined
+    anchors.horizontalCenter: root.vertical || (root.fixedEdge !== "start" && root.fixedEdge !== "end")
+      ? parent.horizontalCenter : undefined
+    width: root.vertical ? root.barSize : implicitWidth
     bar: root.bar
     active: root.eqActive
-    text: root.eqActive ? "󱑽 " + Model.sanitizePlain(root.activePreset) : "󱑽"
+    text: root.vertical
+      ? "󱑽"
+      : (root.eqActive ? "󱑽 " + Model.sanitizePlain(root.activePreset) : "󱑽")
     tooltipText: root.eqActive
       ? strings.t("tooltip.active").arg(Model.sanitizePlain(root.activePreset))
       : strings.t("tooltip.bypass").arg(Model.sanitizePlain(root.activePreset))
