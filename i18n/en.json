@@ -1,0 +1,14 @@
+{
+  "title": "IEM Tuner",
+  "tooltip.active": "IEM Tuner: %1 (Active) — click to tune, right-click to bypass",
+  "tooltip.bypass": "IEM Tuner: %1 (Bypassed) — click to tune, right-click to enable",
+  "status.active": "EQ ON",
+  "status.bypass": "BYPASS",
+  "target.label": "Output",
+  "target.none": "No output device",
+  "presets.label": "Target",
+  "band.freq": "Freq",
+  "band.gain": "Gain",
+  "band.q": "Q",
+  "action.reset": "Flatten"
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "uvindu.iem-tuner",
+  "name": "IEM Tuner",
+  "version": "1.0.0",
+  "author": "uvindu",
+  "description": "Parametric EQ tuner with frequency response chart for connected IEMs",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "IEM Tuner",
+    "description": "Parametric EQ tuner with frequency response chart for connected IEMs",
+    "category": "Audio",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
