@@ -122,13 +122,16 @@ BarWidget {
 
   WidgetButton {
     id: button
-    anchors.top: parent.top
-    anchors.bottom: parent.bottom
+    anchors.top: root.vertical ? (root.fixedEdge === "start" ? parent.top : undefined) : parent.top
+    anchors.bottom: root.vertical ? (root.fixedEdge === "end" ? parent.bottom : undefined) : parent.bottom
+    anchors.verticalCenter: root.vertical && root.fixedEdge !== "start" && root.fixedEdge !== "end"
+      ? parent.verticalCenter : undefined
     anchors.left: !root.vertical && root.fixedEdge === "start" ? parent.left : undefined
     anchors.right: !root.vertical && root.fixedEdge === "end" ? parent.right : undefined
     anchors.horizontalCenter: root.vertical || (root.fixedEdge !== "start" && root.fixedEdge !== "end")
       ? parent.horizontalCenter : undefined
     width: root.vertical ? root.barSize : implicitWidth
+    height: root.vertical ? implicitHeight : parent.height
     bar: root.bar
     active: root.eqActive
     text: root.vertical
