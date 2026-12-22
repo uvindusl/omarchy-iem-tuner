@@ -125,7 +125,7 @@ BarWidget {
     anchors.fill: parent
     bar: root.bar
     active: root.eqActive
-    text: root.eqActive ? "󱡏 " + Model.sanitizePlain(root.activePreset) : "󱡏"
+    text: root.eqActive ? "󱑽 " + Model.sanitizePlain(root.activePreset) : "󱑽"
     tooltipText: root.eqActive
       ? strings.t("tooltip.active").arg(Model.sanitizePlain(root.activePreset))
       : strings.t("tooltip.bypass").arg(Model.sanitizePlain(root.activePreset))
