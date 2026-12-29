@@ -175,12 +175,12 @@ def _is_exact_legacy_conf(content):
     band_pattern = (
         r"                    \{\n"
         r"                        type  = builtin\n"
-        r"                        name  = eq_band_{i}\n"
+        r"                        name  = eq_band___I__\n"
         r"                        label = (?:bq_lowshelf|bq_peaking|bq_highshelf)\n"
         r'                        control = \{ "Freq" = \d+(?:\.\d+)? "Q" = \d+(?:\.\d+)? "Gain" = -?\d+(?:\.\d+)? \}\n'
         r"                    \}"
     )
-    nodes_pattern = "\n".join(band_pattern.format(i=i) for i in range(len(DEFAULT_BANDS)))
+    nodes_pattern = "\n".join(band_pattern.replace("__I__", str(i)) for i in range(len(DEFAULT_BANDS)))
     links_pattern = "\n".join(
         rf'                    \{{ output = "eq_band_{i - 1}:Out" input = "eq_band_{i}:In" \}}'
         for i in range(1, len(DEFAULT_BANDS))
